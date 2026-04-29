@@ -1,0 +1,43 @@
+name: SdkTestApp
+options:
+  bundleIdPrefix: com.onesignal
+  deploymentTarget:
+    iOS: "14.0"
+  createIntermediateGroups: true
+
+packages:
+  OneSignalXCFramework:
+    url: https://github.com/OneSignal/OneSignal-XCFramework
+    exactVersion: "5.5.1"
+
+targets:
+  SdkTestApp:
+    type: application
+    platform: iOS
+    deploymentTarget: "14.0"
+    sources:
+      - path: SdkTestApp
+    info:
+      path: SdkTestApp/Info.plist
+      properties:
+        CFBundleDisplayName: SdkTestApp
+        UIBackgroundModes:
+          - remote-notification
+        UILaunchScreen: {}
+    entitlements:
+      path: SdkTestApp/SdkTestApp.entitlements
+      properties:
+        aps-environment: development
+    dependencies:
+      - package: OneSignalXCFramework
+        product: OneSignalFramework
+      - package: OneSignalXCFramework
+        product: OneSignalInAppMessages
+      - package: OneSignalXCFramework
+        product: OneSignalLocation
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.onesignal.SdkTestApp
+        SWIFT_VERSION: "5.0"
+        INFOPLIST_FILE: SdkTestApp/Info.plist
+        INFOPLIST_KEY_UIBackgroundModes: remote-notification
