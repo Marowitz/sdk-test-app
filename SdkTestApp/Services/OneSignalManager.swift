@@ -8,7 +8,7 @@ final class OneSignalManager {
 
     func initialize(launchOptions: [UIApplication.LaunchOptionsKey: Any]?) {
         OneSignal.Debug.setLogLevel(.LL_VERBOSE)
-        OneSignal.initialize("1db1662c-7609-4a90-b0ad-15b45407d628", withLaunchOptions: launchOptions)
+        OneSignal.initialize("26e35995-8a57-4e21-8575-da540d0138d6", withLaunchOptions: launchOptions)
     }
 
     func login(externalId: String) {
